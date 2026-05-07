@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForensicLab | Advanced Digital Image Forensics Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-dark: #0f172a;
+            --navy-light: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+            --border: #334155;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--navy-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 2.5rem;
+            background-color: var(--navy-light);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        header p { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .upload-card {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .section-header {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--border);
+            border-radius: 1rem;
+            padding: 4rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            margin-bottom: 2rem;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .drop-zone:hover {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .drop-zone p { font-size: 1.1rem; color: var(--text-main); margin-bottom: 0.5rem; }
+        .drop-zone span { font-size: 0.85rem; color: var(--text-muted); }
+        .drop-zone input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+        .btn-analyze {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--accent);
+            color: var(--navy-dark);
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-analyze:hover { background-color: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Advanced Digital Image Forensics Tool</h1>
+    <p>Professional Digital Evidence Analysis Workstation</p>
+</header>
+
+<main>
+    <div class="upload-card">
+        <h2 class="section-header">Evidence Upload</h2>
+        
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <div class="drop-zone">
+                <p>Select Forensic Artifacts</p>
+                <span>Supported: JPG, PNG, TIFF (Multi-selection enabled)</span>
+                <input type="file" name="image" multiple required>
+            </div>
+            
+            <button type="submit" class="btn-analyze">Initialize Analysis</button>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

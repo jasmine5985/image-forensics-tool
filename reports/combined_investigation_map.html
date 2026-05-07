@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0c680b7e7f1ae01b9573dcea1a036e65 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0c680b7e7f1ae01b9573dcea1a036e65" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0c680b7e7f1ae01b9573dcea1a036e65 = L.map(
+                "map_0c680b7e7f1ae01b9573dcea1a036e65",
+                {
+                    center: [43.46744833333334, 11.885126666663888],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_a6dd09183323f0400699bd04165b8bd9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a6dd09183323f0400699bd04165b8bd9.addTo(map_0c680b7e7f1ae01b9573dcea1a036e65);
+        
+    
+            var marker_464944e3a654951d5fdd7c070b1632a2 = L.marker(
+                [43.46744833333334, 11.885126666663888],
+                {
+}
+            ).addTo(map_0c680b7e7f1ae01b9573dcea1a036e65);
+        
+    
+            var icon_c7bcb67a83841246f30180368c73b528 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fb0bb670ef1db113b24c2177095cba73 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8c520c64705fbda3d2b1b886ad2861f0 = $(`<div id="html_8c520c64705fbda3d2b1b886ad2861f0" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; font-size: 12px;">                 <b>Filename:</b> DSCN0010.jpg<br/>                 <b>Timestamp:</b> 2008:10:22 16:28:39<br/>                 <b>Lat:</b> 43.46744833333334<br/>                 <b>Lon:</b> 11.885126666663888<br/>                 <b>SHA-256 (Short):</b> 17307b1207...             </div>             </div>`)[0];
+                popup_fb0bb670ef1db113b24c2177095cba73.setContent(html_8c520c64705fbda3d2b1b886ad2861f0);
+            
+        
+
+        marker_464944e3a654951d5fdd7c070b1632a2.bindPopup(popup_fb0bb670ef1db113b24c2177095cba73)
+        ;
+
+        
+    
+    
+            marker_464944e3a654951d5fdd7c070b1632a2.bindTooltip(
+                `<div>
+                     Evidence: DSCN0010.jpg
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_464944e3a654951d5fdd7c070b1632a2.setIcon(icon_c7bcb67a83841246f30180368c73b528);
+            
+    
+            var marker_518504dcf123338389008eeabd95f625 = L.marker(
+                [43.46744833333334, 11.885126666663888],
+                {
+}
+            ).addTo(map_0c680b7e7f1ae01b9573dcea1a036e65);
+        
+    
+            var icon_f707258e0e64d7d7c84055cb339f497e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_06995fac7700789d0e0a63dd903ad05e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_58e2da1b42e5a91a81c9dc1d02588b37 = $(`<div id="html_58e2da1b42e5a91a81c9dc1d02588b37" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; font-size: 12px;">                 <b>Filename:</b> DSCN0010 - Copy.jpg<br/>                 <b>Timestamp:</b> 2008:10:22 16:28:39<br/>                 <b>Lat:</b> 43.46744833333334<br/>                 <b>Lon:</b> 11.885126666663888<br/>                 <b>SHA-256 (Short):</b> 17307b1207...             </div>             </div>`)[0];
+                popup_06995fac7700789d0e0a63dd903ad05e.setContent(html_58e2da1b42e5a91a81c9dc1d02588b37);
+            
+        
+
+        marker_518504dcf123338389008eeabd95f625.bindPopup(popup_06995fac7700789d0e0a63dd903ad05e)
+        ;
+
+        
+    
+    
+            marker_518504dcf123338389008eeabd95f625.bindTooltip(
+                `<div>
+                     Evidence: DSCN0010 - Copy.jpg
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_518504dcf123338389008eeabd95f625.setIcon(icon_f707258e0e64d7d7c84055cb339f497e);
+            
+</script>
+</html>

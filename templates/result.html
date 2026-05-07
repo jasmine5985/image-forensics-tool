@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForensicLab | Analysis Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-dark: #0f172a;
+            --navy-light: #1e293b;
+            --accent: #38bdf8;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+            --border: #334155;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--navy-dark);
+            color: var(--text-main);
+            padding: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--accent); text-decoration: none; text-transform: uppercase; letter-spacing: 1px; }
+
+        .btn-nav {
+            padding: 0.7rem 1.4rem;
+            background: var(--navy-light);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-nav:hover { background: var(--accent); color: var(--navy-dark); }
+
+        .page-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 2rem; color: var(--text-main); }
+
+        .section-header {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 2.5rem 0 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-header::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+        /* Summary Card */
+        .summary-card {
+            background: var(--navy-light);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            margin-bottom: 3rem;
+        }
+        .summary-item { font-family: monospace; font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; gap: 1.5rem; color: var(--text-muted); }
+        .summary-ts { color: var(--accent); font-weight: bold; min-width: 180px; }
+        .summary-file { color: var(--text-main); }
+
+        /* Evidence Cards */
+        .evidence-card {
+            background-color: var(--card-bg);
+            border-radius: 1.25rem;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            margin-bottom: 4rem;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.4);
+        }
+
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
+        .file-name { font-size: 1.6rem; font-weight: 700; color: var(--text-main); }
+
+        .info-label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+        .hash-box { font-family: monospace; background: rgba(0,0,0,0.3); padding: 0.75rem 1.25rem; border-radius: 0.5rem; color: var(--accent); font-size: 0.9rem; margin-bottom: 2rem; border: 1px solid var(--border); }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .alert-CRITICAL { background: rgba(239, 68, 68, 0.1); color: #fca5a5; border-left: 5px solid var(--danger); }
+        .alert-WARNING { background: rgba(245, 158, 11, 0.1); color: #fcd34d; border-left: 5px solid var(--warning); }
+        .alert-SUCCESS { background: rgba(16, 185, 129, 0.1); color: #6ee7b7; border-left: 5px solid var(--success); }
+
+        /* Maps & Tables */
+        iframe { width: 100%; height: 400px; border: 1px solid var(--border); border-radius: 0.75rem; margin-bottom: 1rem; }
+
+        .metadata-wrap { max-height: 400px; overflow-y: auto; border: 1px solid var(--border); border-radius: 0.75rem; }
+        .metadata-table { width: 100%; border-collapse: collapse; font-family: monospace; font-size: 0.85rem; }
+        .metadata-table th { background: rgba(255,255,255,0.05); color: var(--accent); padding: 1rem; text-align: left; position: sticky; top: 0; }
+        .metadata-table td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+        .metadata-table tr:hover td { background: rgba(255,255,255,0.02); color: var(--text-main); }
+
+        /* Buttons */
+        .btn-group { display: flex; gap: 1rem; margin-top: 1rem; }
+        .btn-forensic {
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-pdf { background: var(--success); color: var(--navy-dark); }
+        .btn-map { background: var(--accent); color: var(--navy-dark); }
+        .btn-custody { background: var(--navy-light); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-forensic:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <a href="/" class="logo">Forensic<span>Lab</span></a>
+        <a href="/" class="btn-nav">New Case</a>
+    </header>
+
+    <h2 class="page-title">Forensic Analysis Results</h2>
+
+    <div class="section-header">Evidence Summary</div>
+    <div class="summary-card">
+        {% for item in results %}
+        <div class="summary-item">
+            <span class="summary-ts">[{{ item.date_time }}]</span>
+            <span class="summary-file">{{ item.name }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section-header">Chain of Custody</div>
+    <div class="btn-group" style="margin-bottom: 4rem;">
+        <a href="/download_custody_log" class="btn-forensic btn-custody">📋 Download Chain of Custody Log (CSV)</a>
+        
+        {% set has_gps = false %}
+        {% for item in results %}{% if item.map_path %}{% set has_gps = true %}{% endif %}{% endfor %}
+        {% if has_gps %}
+        <form action="/generate_combined_map" method="POST">
+            <button type="submit" class="btn-forensic btn-map">🗺️ Open Combined Investigation Map</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="section-header">Forensic Timeline</div>
+    {% for item in results %}
+    <div class="evidence-card">
+        <div class="card-top">
+            <div>
+                <span class="info-label">Evidence Identifier</span>
+                <h3 class="file-name">{{ item.name }}</h3>
+            </div>
+            <div class="generated-reports">
+                <span class="info-label">Generated Reports</span>
+                <form action="/generate_report_pdf" method="POST">
+                    <input type="hidden" name="filename" value="{{ item.name }}">
+                    <input type="hidden" name="path" value="{{ item.path }}">
+                    <input type="hidden" name="sha256" value="{{ item.sha256 }}">
+                    <button type="submit" class="btn-forensic btn-pdf">📄 Download PDF Report</button>
+                </form>
+            </div>
+        </div>
+
+        <span class="info-label">SHA-256 Integrity Hash</span>
+        <div class="hash-box">{{ item.sha256 }}</div>
+
+        <div class="section-header" style="margin-top: 3rem;">Anomaly Detection</div>
+        <div class="alerts">
+            {% for alert in item.alerts %}
+                <div class="alert alert-{{ alert.type }}">{{ alert.message }}</div>
+            {% endfor %}
+        </div>
+
+        {% if item.map_path %}
+        <div class="section-header">Geolocation Evidence</div>
+        <iframe src="{{ item.map_path }}"></iframe>
+        {% endif %}
+
+        <div class="section-header">EXIF Metadata</div>
+        <div class="metadata-wrap">
+            <table class="metadata-table">
+                <thead>
+                    <tr>
+                        <th>Tag Identifier</th>
+                        <th>Evidence Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for key, value in item.exif.items() %}
+                    <tr>
+                        <td>{{ key }}</td>
+                        <td>{{ value }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
